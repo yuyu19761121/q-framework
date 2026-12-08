@@ -8,6 +8,15 @@
 
 **[Windows R10 EXE をダウンロード](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [公式ダウンロードセンター](https://studio.havefun.buzz/customer-live/downloads/index.html) · [繁体字中国語 PDF ガイド](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
+## 最新公開技術白書（六言語）
+
+[**白書一覧**](whitepaper/README.md) — RC4/RC5、改訂 DEV13 C4/C5、歴史・Möbius・Mac 研究補遺。原公開資料を保存し、内部審査稿は公開しません。
+
+- [RC4 / RC5｜回帰試験から動画の完全な生成まで](whitepaper/public-20261208/RC4-RC5-Public-JA.md) · [PDF](whitepaper/public-20261208/RC4-RC5-Public-JA.pdf)
+- [DEV13 C4 / C5｜計算継続性・性能・品質の実証](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-JA.md) · [PDF](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-JA.pdf)
+- [歴史的白書とプラットフォーム研究補遺｜RC1–RC4.5、Möbius、macOS](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-JA.md) · [PDF](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-JA.pdf)
+
+
 **単一 RTX 2080 Ti の H3 成功事例 · 4 GPU 生産ライン · 異種スーパーコンピュータ・ニューラルネットワーク**
 
 HAVEFUN の Q-Framework は**マルチ GPU だけのシステムではない**。VRAM を拡張した**単一の RTX 2080 Ti 22GB** で、MiniMax H3 のネイティブ動画生成に**実際に成功**している。QmRNA の VRAM 圧力管理と状態継続、Temporal Möbius の経路判断は、「処理可能か」と「異種装置でどう効率良く完了するか」を同時に研究する。

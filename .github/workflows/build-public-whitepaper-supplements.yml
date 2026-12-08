@@ -1,0 +1,97 @@
+name: Build Public Whitepaper Supplements
+
+on:
+  pull_request:
+    paths:
+      - "whitepaper/public-20261208/*.md"
+      - ".github/workflows/build-public-whitepaper-supplements.yml"
+  push:
+    branches: ["main"]
+    paths:
+      - "whitepaper/public-20261208/*.md"
+      - ".github/workflows/build-public-whitepaper-supplements.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: q-framework-public-supplements-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate BlackBox before rendering
+        run: python3 scripts/check-public-disclosure.py
+      - name: Install PDF dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-dejavu-core poppler-utils
+          python -m pip install markdown weasyprint
+      - name: Render eighteen public whitepapers and check PDF text
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re, subprocess, json
+          import markdown
+          from weasyprint import HTML
+          root=Path("whitepaper/public-20261208")
+          sources=sorted(root.glob("*.md"))
+          assert len(sources)==18, len(sources)
+          langs={"ZH-TW":"zh-Hant","EN":"en","JA":"ja","KO":"ko","PT-BR":"pt-BR","ES":"es"}
+          css="""
+          @page { size:A4; margin:17mm 17mm 19mm;
+            @bottom-left { content:"HAVEFUN | PUBLIC RESEARCH"; font:8pt "DejaVu Sans"; color:#536078; }
+            @bottom-right { content:counter(page) " / " counter(pages); font:8pt "DejaVu Sans"; color:#536078; }
+          }
+          body { font-family:"DejaVu Sans","Noto Sans CJK TC",sans-serif; color:#162137; font-size:10.25pt; line-height:1.55; }
+          html[lang="ja"] body { font-family:"Noto Sans CJK JP","DejaVu Sans",sans-serif; }
+          html[lang="ko"] body { font-family:"Noto Sans CJK KR","DejaVu Sans",sans-serif; }
+          html[lang="zh-Hant"] body { font-family:"Noto Sans CJK TC","DejaVu Sans",sans-serif; }
+          h1 { font-size:20pt; line-height:1.22; color:#16365f; margin:0 0 5mm; }
+          h2 { font-size:14pt; line-height:1.35; color:#16365f; margin:6mm 0 2.5mm; border-bottom:1px solid #d5dce6; padding-bottom:1.5mm; break-after:avoid; }
+          p { margin:0 0 3mm; orphans:2; widows:2; }
+          blockquote { margin:4mm 0; padding:3mm 4mm; background:#f1f4f8; border-left:3px solid #456ca0; font-size:9.5pt; }
+          table { border-collapse:collapse; width:100%; margin:3mm 0 4mm; font-size:9pt; line-height:1.4; }
+          th,td { border-bottom:1px solid #d5dce6; padding:2mm; vertical-align:middle; overflow-wrap:anywhere; }
+          th { background:#e9eef5; text-align:left; }
+          tr { break-inside:avoid; }
+          thead { display:table-header-group; }
+          a { color:#28528a; overflow-wrap:anywhere; }
+          """
+          records=[]
+          for md in sources:
+              lang=next(v for k,v in langs.items() if md.stem.endswith("-"+k))
+              body=markdown.markdown(md.read_text(encoding="utf-8"),extensions=["tables"])
+              pdf=md.with_suffix(".pdf")
+              document=HTML(string=f'<html lang="{lang}"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',base_url=str(md.parent.resolve())).render()
+              assert 1 <= len(document.pages) <= 10, (md.name,len(document.pages))
+              document.write_pdf(pdf)
+              extracted=subprocess.check_output(["pdftotext",str(pdf),"-"]).decode("utf-8","replace")
+              assert len(extracted)>900 and "HAVEFUN" in extracted and "\ufffd" not in extracted and "(cid:" not in extracted,(md.name,"text extraction")
+              assert not re.search(r"HFQ1-[A-Za-z0-9_-]{43}",extracted),md.name
+              records.append({"file":pdf.name,"pages":len(document.pages),"bytes":pdf.stat().st_size})
+          print(json.dumps(records,indent=2))
+          PY
+      - name: Validate BlackBox in generated public PDFs
+        run: python3 scripts/check-public-disclosure.py --scan-generated-pdfs
+      - name: Commit generated PDFs only on main
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          git config user.name "q-framework-bot"
+          git config user.email "59273422+yuyu19761121@users.noreply.github.com"
+          git add whitepaper/public-20261208/*.pdf
+          if git diff --cached --quiet; then
+            echo "No PDF changes."
+          else
+            git commit -m "Build six-language public whitepaper supplements"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
