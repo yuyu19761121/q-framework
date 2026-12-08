@@ -71,7 +71,7 @@ jobs:
               lang=next(v for k,v in langs.items() if md.stem.endswith("-"+k))
               body=markdown.markdown(md.read_text(encoding="utf-8"),extensions=["tables"])
               pdf=md.with_suffix(".pdf")
-              document=HTML(string=f'<html lang="{lang}"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',base_url=str(md.parent.resolve())).render()
+              document=HTML(string=f'<html lang="{lang}"><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>',base_url="https://github.com/yuyu19761121/q-framework/blob/main/whitepaper/public-20261208/").render()
               assert 1 <= len(document.pages) <= 10, (md.name,len(document.pages))
               document.write_pdf(pdf)
               extracted=subprocess.check_output(["pdftotext",str(pdf),"-"]).decode("utf-8","replace")
