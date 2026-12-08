@@ -8,9 +8,12 @@ Applications for the Windows beta are handled by email. To request access, conta
 
 The planned trial provides 14 days from the first successful activation per eligible device, with Professional and Turbo X1, X2 and X3 available. Places are limited. The invitation code is sent separately by the project owner after approval; it is not published in this repository. Please do not share your code, personal device identifiers, activation records, private media or full diagnostic logs in public issues.
 
-**Release status:** The Windows R10 public beta installer and PDF user guide are being prepared for GitHub Releases. Download and invitation activation are not yet available through this release page. The macOS edition is still in development.
+**Release status:** Windows R10 installer (0.2.0.43) and the Traditional Chinese PDF user guide are available on the official website. Invitation activation is pending deployment. The macOS edition is still in development.
 
-- [GitHub Releases](https://github.com/yuyu19761121/q-framework/releases) — published downloads will appear here.
+- **[Download Windows R10 EXE](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [Official download center](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [PDF user guide (Traditional Chinese)](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [Technical whitepapers](../whitepaper/) — existing public research archive.
 - [Issues](https://github.com/yuyu19761121/q-framework/issues) — public, non-sensitive feedback only.
 
@@ -24,9 +27,12 @@ The Windows R10 installer is not Authenticode-signed. Verify the published SHA-2
 
 預定測試權益為每台符合資格的設備自首次成功啟用起算 14 天，開放 Professional、Turbo X1、X2、X3。名額有限，由專案負責人審核後以電子郵件另行回覆邀請碼。邀請碼不在 GitHub 公開，請勿在公開 Issues 張貼序號、個人裝置識別資料、授權紀錄、私人素材或完整診斷日誌。
 
-**發布狀態：** Windows R10 公開測試安裝檔及 PDF 操作指南正準備放入 GitHub Releases，目前此發行頁尚未提供下載與邀請碼啟用。macOS 版本仍在開發。
+**發布狀態：** Windows R10（0.2.0.43）安裝檔與繁體中文 PDF 操作指南已在國際站開放下載。邀請碼啟用功能仍待部署；macOS 版本仍在開發。
 
-- [版本發行與下載](https://github.com/yuyu19761121/q-framework/releases)：正式上傳的檔案將出現在此處。
+- **[下載 Windows R10 EXE](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [官方下載中心](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [繁體中文 PDF 操作指南](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [技術白皮書](../whitepaper/)：現有公開研究資料庫。
 - [問題回報](https://github.com/yuyu19761121/q-framework/issues)：僅限不含敏感資訊的公開回饋。
 
@@ -40,9 +46,12 @@ Windows R10 安裝檔尚未具備 Authenticode 數位簽章，請比對下載檔
 
 予定している試用期間は、対象の端末ごとに初回の認証成功から 14 日間です。Professional、Turbo X1、X2、X3 をご利用いただける予定です。参加枠には限りがあります。審査後、プロジェクト責任者が招待コードを個別にメールでお送りします。招待コードは GitHub では公開しません。公開 Issues に招待コード、個人の端末識別情報、認証記録、非公開の素材や詳細な診断ログを投稿しないでください。
 
-**公開状況：** Windows R10 のベータ版インストーラーと PDF 操作ガイドを GitHub Releases で公開する準備を進めています。現在、このページからのダウンロードおよび招待コードによる認証はまだご利用いただけません。macOS 版は開発中です。
+**公開状況：** Windows R10（0.2.0.43）インストーラーと繁体字中国語 PDF 操作ガイドを公式サイトで公開しました。招待コードによる認証機能は準備中です。macOS 版は開発中です。
 
-- [リリース・ダウンロード](https://github.com/yuyu19761121/q-framework/releases)
+- **[Windows R10 EXE をダウンロード](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [公式ダウンロードセンター](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [繁体字中国語 PDF ガイド](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [技術ホワイトペーパー](../whitepaper/)
 - [不具合報告](https://github.com/yuyu19761121/q-framework/issues)：機密情報を含まない公開フィードバックに限ります。
 
@@ -56,9 +65,12 @@ Windows R10 のインストーラーには Authenticode 署名がありません
 
 예정된 체험 기간은 대상 기기별로 최초 인증에 성공한 시점부터 14일입니다. Professional, Turbo X1, X2, X3를 이용할 수 있도록 준비하고 있습니다. 참여 인원은 제한되어 있으며, 프로젝트 책임자가 신청을 확인한 후 초대 코드를 이메일로 개별 발송합니다. 초대 코드는 GitHub에 공개하지 않습니다. 공개 Issues에 초대 코드, 개인 기기 식별 정보, 인증 기록, 비공개 자료 또는 전체 진단 로그를 게시하지 마세요.
 
-**출시 상태:** Windows R10 베타 설치 파일과 PDF 사용 안내서를 GitHub Releases에 공개할 준비를 하고 있습니다. 현재 이 페이지에서는 다운로드와 초대 코드 인증을 이용할 수 없습니다. macOS 버전은 개발 중입니다.
+**출시 상태:** Windows R10(0.2.0.43) 설치 파일 및 번체 중국어 PDF 안내서를 공식 사이트에서 다운로드할 수 있습니다. 초대 코드 인증 기능은 배포 준비 중이며 macOS 버전은 개발 중입니다.
 
-- [릴리스 및 다운로드](https://github.com/yuyu19761121/q-framework/releases)
+- **[Windows R10 EXE 다운로드](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [공식 다운로드 센터](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [번체 중국어 PDF 안내서](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [기술 백서](../whitepaper/)
 - [문제 신고](https://github.com/yuyu19761121/q-framework/issues): 민감한 정보가 포함되지 않은 공개 피드백만 가능합니다.
 
@@ -72,9 +84,12 @@ Envie um e-mail para [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?
 
 O período de avaliação previsto é de 14 dias por dispositivo elegível, a partir da primeira ativação bem-sucedida. Está prevista a disponibilização dos modos Professional, Turbo X1, X2 e X3. As vagas são limitadas. Após a aprovação, o responsável pelo projeto enviará o código de convite individualmente por e-mail. O código não será publicado no GitHub. Não publique códigos, identificadores pessoais de dispositivos, registros de ativação, mídias privadas ou logs completos de diagnóstico nas Issues públicas.
 
-**Situação do lançamento:** o instalador beta Windows R10 e o guia de uso em PDF estão sendo preparados para publicação no GitHub Releases. O download e a ativação por convite ainda não estão disponíveis nesta página. A versão para macOS está em desenvolvimento.
+**Situação do lançamento:** O instalador Windows R10 (0.2.0.43) e o guia PDF em chinês tradicional estão disponíveis no site oficial. A ativação por convite ainda aguarda implantação. A versão para macOS está em desenvolvimento.
 
-- [Versões e downloads](https://github.com/yuyu19761121/q-framework/releases)
+- **[Baixar EXE do Windows R10](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [Central oficial de downloads](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [Guia PDF em chinês tradicional](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [Documentos técnicos (whitepapers)](../whitepaper/)
 - [Relatar problemas](https://github.com/yuyu19761121/q-framework/issues): apenas comentários públicos sem informações sensíveis.
 
@@ -88,10 +103,21 @@ Envía un correo a [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?su
 
 El periodo de prueba previsto es de 14 días por dispositivo elegible, desde la primera activación correcta. Está previsto ofrecer los modos Professional, Turbo X1, X2 y X3. Las plazas son limitadas. Tras aprobar la solicitud, el responsable del proyecto enviará el código de invitación de forma privada por correo electrónico. El código no se publicará en GitHub. No compartas códigos, identificadores personales de dispositivos, registros de activación, contenido privado ni registros completos de diagnóstico en las Issues públicas.
 
-**Estado del lanzamiento:** el instalador beta Windows R10 y la guía de uso en PDF se están preparando para GitHub Releases. La descarga y la activación por invitación aún no están disponibles en esta página. La versión de macOS sigue en desarrollo.
+**Estado del lanzamiento:** El instalador Windows R10 (0.2.0.43) y la guía PDF en chino tradicional están disponibles en el sitio oficial. La activación por invitación aún está pendiente de despliegue. La versión de macOS sigue en desarrollo.
 
-- [Versiones y descargas](https://github.com/yuyu19761121/q-framework/releases)
+- **[Descargar EXE de Windows R10](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)**
+- [Centro oficial de descargas](https://studio.havefun.buzz/customer-live/downloads/index.html)
+- [Guía PDF en chino tradicional](downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
+
 - [Documentos técnicos (whitepapers)](../whitepaper/)
 - [Comunicar problemas](https://github.com/yuyu19761121/q-framework/issues): solo comentarios públicos sin información sensible.
 
 El instalador Windows R10 no cuenta con firma digital Authenticode. Comprueba que el SHA-256 del archivo descargado coincide con el valor oficial publicado. Es necesario descargar los modelos y activar la licencia en línea. Esta beta es un producto propietario, no una publicación del código fuente del entorno de ejecución Q.
+
+## SHA-256
+
+- Windows R10 EXE (27,038,720 bytes): `f29de957cf2fe362d8fa93cb5749d11e8a9b829b347127bfc0c503970ab60be9`
+- Traditional Chinese PDF (466,381 bytes): `0d9997a2f54f66912c9a3c8a2223bc394087290e69b87659d7f9d4a27f18e487`
+- [SHA256SUMS.txt](https://studio.havefun.buzz/customer-live/downloads/windows/r10/SHA256SUMS.txt)
+
+The installer is hosted on HAVEFUN's official website, not in the repository or GitHub Releases. The PDF is also available [on the official website](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf). Valid online licensing is required for licensed computation. Model downloads, model licenses and regional eligibility apply.

@@ -4,7 +4,9 @@
 
 ## Beta gratuito de 14 dias no Windows — inscrições
 
-Solicite acesso por e-mail: [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application). Os códigos de convite serão enviados de forma privada pelo responsável pelo projeto após aprovação; não serão publicados no GitHub. A publicação do instalador e a ativação por convite estão pendentes. [Inscrição e situação do lançamento](docs/windows-beta-application.md#português-brasil).
+Solicite acesso por e-mail: [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application). Os códigos de convite serão enviados de forma privada pelo responsável pelo projeto após aprovação; não serão publicados no GitHub. O instalador R10 está disponível no site oficial; a ativação por convite ainda aguarda implantação. [Inscrição e situação do lançamento](docs/windows-beta-application.md#português-brasil).
+
+**[Baixar o EXE do Windows R10](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [Central oficial de downloads](https://studio.havefun.buzz/customer-live/downloads/index.html) · [Guia em PDF (chinês tradicional)](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
 **Resultados H3 com uma GPU · Produção com quatro GPUs · Rede neural de supercomputação heterogênea**
 
