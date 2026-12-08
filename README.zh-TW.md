@@ -2,6 +2,10 @@
 
 **語言版本：** [English](README.md) · **繁體中文** · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
+## Windows 14 天免費測試申請
+
+請寄信至 [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) 申請測試資格。邀請碼由專案負責人私下回覆，不在 GitHub 公開。目前安裝檔發布及邀請碼啟用尚待完成。[申請方式與發行狀態](docs/windows-beta-application.md#繁體中文)。
+
 **單張 RTX 2080 Ti 的 H3 成功實例 · 四卡高速交付 · 異質超級電腦神經網絡**
 
 HAVEFUN 的 Q-Framework **不只是多卡 GPU 系統**。我們已經在**單張擴充至 22GB 的 RTX 2080 Ti** 上，實際成功執行 MiniMax H3 原生影片生成。QmRNA 的顯存壓力管理、狀態延續與 Temporal Möbius 決策，同時研究「原本無法完成的任務如何變成可完成」以及「異質節點如何協同提高整體效率」。

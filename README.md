@@ -2,6 +2,10 @@
 
 **Languages:** **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
 
+## Windows beta applications — 14 days
+
+Request test access by email: [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application). Invitation codes are provided privately by the project owner; no code is published on GitHub. Installer and activation availability are pending. [Application details and release status](docs/windows-beta-application.md).
+
 **Single-GPU H3 successes · Four-GPU production · Heterogeneous supercomputer neural network**
 
 HAVEFUN's Q-Framework is **not only a multi-GPU system**. Actual native MiniMax H3 video tests have **succeeded on a single memory-expanded RTX 2080 Ti 22 GB GPU**. QmRNA's low-memory execution control, computation-state continuity, and Temporal Möbius scheduling address both *whether a task can finish* and *how a heterogeneous system should execute it*.
