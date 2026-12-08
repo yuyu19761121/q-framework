@@ -8,6 +8,15 @@
 
 **[下載 Windows R10 安裝檔](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [官方下載中心](https://studio.havefun.buzz/customer-live/downloads/index.html) · [繁體中文 PDF 操作指南](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
+## 最新公開白皮書｜六語言
+
+[**白皮書總索引**](whitepaper/README.md) — RC4／RC5、DEV13 C4／C5 修訂版，以及歷史、Möbius 與 Mac 研究補編。原歷史文件保留，未公開內部審閱稿。
+
+- [RC4／RC5｜從工程回歸到完整影片交付](whitepaper/public-20261208/RC4-RC5-Public-ZH-TW.md) · [PDF](whitepaper/public-20261208/RC4-RC5-Public-ZH-TW.pdf)
+- [DEV13 C4／C5｜可恢復運算、效能與品質的實證](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ZH-TW.md) · [PDF](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ZH-TW.pdf)
+- [歷史白皮書與跨平台研究補編｜RC1–RC4.5、Möbius、macOS](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-ZH-TW.md) · [PDF](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-ZH-TW.pdf)
+
+
 **單張 RTX 2080 Ti 的 H3 成功實例 · 四卡高速交付 · 異質超級電腦神經網絡**
 
 HAVEFUN 的 Q-Framework **不只是多卡 GPU 系統**。我們已經在**單張擴充至 22GB 的 RTX 2080 Ti** 上，實際成功執行 MiniMax H3 原生影片生成。QmRNA 的顯存壓力管理、狀態延續與 Temporal Möbius 決策，同時研究「原本無法完成的任務如何變成可完成」以及「異質節點如何協同提高整體效率」。

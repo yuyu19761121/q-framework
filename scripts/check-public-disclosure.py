@@ -98,6 +98,7 @@ def main() -> int:
         pdf_paths = sorted((ROOT / "whitepaper").glob("Q-Framework-v1.0-RC4.3-*.pdf"))
         pdf_paths += sorted((ROOT / "whitepaper").glob("Q-Framework-v1.0-RC4.4-*-REVIEW.pdf"))
         pdf_paths += sorted((ROOT / "whitepaper").glob("Q-Framework-v1.0-RC4.5-*.pdf"))
+        pdf_paths += sorted((ROOT / "whitepaper" / "public-20261208").glob("*.pdf"))
         for pdf in pdf_paths:
             try:
                 extracted = subprocess.run(["pdftotext", str(pdf), "-"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout.decode("utf-8", "replace")

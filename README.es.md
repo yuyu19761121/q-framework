@@ -8,6 +8,15 @@ Solicita acceso por correo electrónico: [luciferlai1976@gmail.com](mailto:lucif
 
 **[Descargar EXE de Windows R10](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [Centro oficial de descargas](https://studio.havefun.buzz/customer-live/downloads/index.html) · [Guía PDF (chino tradicional)](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
+## Documentos técnicos recientes — seis idiomas
+
+[**Biblioteca de documentos técnicos**](whitepaper/README.md) — RC4/RC5, DEV13 C4/C5 revisado y el compendio histórico, Möbius y Mac. Se conservan las publicaciones históricas; no se publican los originales de revisión interna.
+
+- [RC4 / RC5 | De la regresión de ingeniería a la entrega completa de vídeo](whitepaper/public-20261208/RC4-RC5-Public-ES.md) · [PDF](whitepaper/public-20261208/RC4-RC5-Public-ES.pdf)
+- [DEV13 C4 / C5 | Evidencia de continuidad, rendimiento y calidad de cómputo](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ES.md) · [PDF](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ES.pdf)
+- [Compendio histórico e investigación de plataformas | RC1–RC4.5, Möbius y macOS](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-ES.md) · [PDF](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-ES.pdf)
+
+
 **Resultados H3 con una GPU · Producción con cuatro GPU · Red neuronal de supercomputación heterogénea**
 
 El Q-Framework de HAVEFUN **no es solamente un sistema multi-GPU**. Pruebas reales de generación nativa de vídeo MiniMax H3 **se han completado en una sola RTX 2080 Ti con memoria ampliada a 22 GB**. El control de ejecución con memoria limitada de QmRNA, la continuidad del estado computacional y la planificación de Temporal Möbius investigan tanto *si una tarea puede terminar* como *cómo coordinar recursos heterogéneos para realizarla*.

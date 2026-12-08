@@ -8,6 +8,15 @@ Request test access by email: [luciferlai1976@gmail.com](mailto:luciferlai1976@g
 
 **[Download Windows R10 EXE](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [Official download center](https://studio.havefun.buzz/customer-live/downloads/index.html) · [Traditional Chinese PDF user guide](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
+## Latest public whitepapers — six languages
+
+[**Whitepaper library**](whitepaper/README.md) — RC4/RC5, revised DEV13 C4/C5, and the historical, Möbius and Mac research companion. Historical publications are retained; private review originals are not published.
+
+- [RC4 / RC5 | From engineering regression to complete video delivery](whitepaper/public-20261208/RC4-RC5-Public-EN.md) · [PDF](whitepaper/public-20261208/RC4-RC5-Public-EN.pdf)
+- [DEV13 C4 / C5 | Evidence for computation continuity, performance and quality](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-EN.md) · [PDF](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-EN.pdf)
+- [Historical whitepaper and platform companion | RC1–RC4.5, Möbius and macOS](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-EN.md) · [PDF](whitepaper/public-20261208/Historical-Continuity-Platform-Companion-EN.pdf)
+
+
 **Single-GPU H3 successes · Four-GPU production · Heterogeneous supercomputer neural network**
 
 HAVEFUN's Q-Framework is **not only a multi-GPU system**. Actual native MiniMax H3 video tests have **succeeded on a single memory-expanded RTX 2080 Ti 22 GB GPU**. QmRNA's low-memory execution control, computation-state continuity, and Temporal Möbius scheduling address both *whether a task can finish* and *how a heterogeneous system should execute it*.
