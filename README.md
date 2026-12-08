@@ -2,6 +2,30 @@
 
 **Languages:** **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
+**Compute-state virtualization and adaptive flow control for heterogeneous AI infrastructure.**
+
+Designed to keep AI computation progressing through GPU memory pressure and interruptions, with verified recovery in bounded tests.
+
+**Open evidence. Proprietary core.**
+
+[![Single GPU 1080p: 10/10 native segments](https://img.shields.io/badge/Single_GPU_1080p-10%2F10_native_segments-238636)](docs/claim-ledger.md) [![Final video: 5 seconds / 120 frames](https://img.shields.io/badge/Final_video-5s%20%2F%20120_frames-238636)](docs/claim-ledger.md) [![Recorded CUDA OOM: zero in this run](https://img.shields.io/badge/Recorded_CUDA_OOM-0_in_this_run-238636)](evidence/claims-public-rc4.3.json) [![Cross-GPU rebirth: verified recovery](https://img.shields.io/badge/Cross--GPU_rebirth-Verified_recovery-238636)](whitepaper/Q-Framework-RC4.5-Cross-GPU-Rebirth-Integrity-ZH-TW.md)
+
+[**Engineering evidence**](docs/claim-ledger.md) · [AI-readable evidence (JSON)](evidence/claims-public-rc4.3.json) · [Whitepapers — six languages](whitepaper/README.md) · [Windows beta and downloads](docs/windows-beta-application.md) · [Official site](https://qframework.tw/)
+
+## Evidence at a glance
+
+| Matched single-card comparison | Without QmRNA guard | With QmRNA guard |
+|---|---|---|
+| RTX 2080 Ti 22GB; H3, 480×832, 36 frames, 10 steps; same reference and seed | PRE-OOM intervention; expected MP4 not produced | Ten steps completed; MP4 produced |
+
+PRE-OOM is a preventive intervention, not a CUDA hard OOM. [See the controlled comparison and its limits](docs/claim-ledger.md).
+
+**Separate verified 1080p-class result:** a single memory-expanded RTX 2080 Ti 22GB completed 10/10 native 1088×1920 segments and delivered a 1080×1920, five-second, 120-frame MP4 without upscaling, with zero recorded CUDA OOM in that run. Total elapsed time was 1h 39m 16s; this was segmented execution, not one-pass 120-frame inference. Visual-quality review remains pending.
+
+[<img src="assets/public-gallery/en/single-vs-multi-gpu.webp" alt="Illustrative single-GPU and multi-GPU Q-Framework overview" width="700">](docs/visual-gallery.md)
+
+*Illustrative overview, not recorded benchmark footage or a matched 4K A/B comparison.* [Public live compute viewing page](https://studio.havefun.buzz/customer-live/) · [Live evidence relay documentation](streaming/youtube-live/README.md)
+
 ## Windows beta applications — 14 days
 
 Request test access by email: [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application). Invitation codes are provided privately by the project owner; no code is published on GitHub. The R10 installer is available from the official website; invitation activation is still pending. [Application details and release status](docs/windows-beta-application.md).
