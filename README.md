@@ -1,6 +1,6 @@
 # Q-Framework × Temporal Möbius
 
-**Languages:** **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+**Languages:** **English** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 ## Windows beta applications — 14 days
 

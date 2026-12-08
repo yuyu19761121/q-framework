@@ -1,0 +1,19 @@
+# Q-Framework × Temporal Möbius
+
+**언어:** [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
+
+HAVEFUN Q Series의 한국어 베타 테스트 안내입니다. Q-Framework는 AI 영상 생성의 메모리 관리와 연산 연속성, 이기종 GPU 협업을 연구하는 프로젝트입니다. 자세한 연구 자료와 검증 범위는 기존 공식 README 및 공개 기술 백서를 참고해 주세요.
+
+## Windows 14일 무료 베타 테스트 신청
+
+[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application)로 이메일을 보내 신청해 주세요. 초대 코드는 신청 확인 후 개별 이메일로 보내 드리며 GitHub에 공개하지 않습니다. 설치 파일 공개와 초대 코드 인증은 준비 중입니다. [신청 방법 및 출시 상태](docs/windows-beta-application.md#한국어).
+
+## 관련 자료
+
+- [공식 영어 README](README.md)
+- [공식 번체 중국어 README](README.zh-TW.md)
+- [공개 기술 백서](whitepaper/)
+- [릴리스 및 다운로드](https://github.com/yuyu19761121/q-framework/releases)
+- [공개 정보 정책](docs/blackbox-disclosure-policy.md)
+
+한국어 페이지는 베타 신청 안내 및 자료 링크를 제공합니다. 전체 한국어 기술 백서와 PDF 사용 안내서는 아직 공개되지 않았습니다.

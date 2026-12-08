@@ -1,6 +1,6 @@
 # Q-Framework × Temporal Möbius
 
-**語言版本：** [English](README.md) · **繁體中文** · [日本語](README.ja.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+**語言版本：** [English](README.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 ## Windows 14 天免費測試申請
 

@@ -1,6 +1,10 @@
 # Q-Framework × Temporal Möbius
 
-**Idioma / Language:** [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **Español** · [Português (Brasil)](README.pt-BR.md)
+**Idiomas:** [English](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · **Español**
+
+## Beta gratuita de Windows durante 14 días — solicitudes
+
+Solicita acceso por correo electrónico: [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application). El responsable del proyecto enviará los códigos de invitación en privado tras aprobar la solicitud; no se publicarán en GitHub. La publicación del instalador y la activación por invitación están pendientes. [Solicitud y estado del lanzamiento](docs/windows-beta-application.md#español).
 
 **Resultados H3 con una GPU · Producción con cuatro GPU · Red neuronal de supercomputación heterogénea**
 

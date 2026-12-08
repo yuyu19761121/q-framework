@@ -1,6 +1,10 @@
 # Q-Framework × Temporal Möbius
 
-**言語：** [English](README.md) · [繁體中文](README.zh-TW.md) · **日本語** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+**言語：** [English](README.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
+
+## Windows 版・14 日間無料ベータテストの申し込み
+
+[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) までメールでお申し込みください。招待コードは審査後に個別にメールでお送りします。GitHub では公開しません。インストーラーの公開と招待コードによる認証は準備中です。[申し込み方法と公開状況](docs/windows-beta-application.md#日本語)。
 
 **単一 RTX 2080 Ti の H3 成功事例 · 4 GPU 生産ライン · 異種スーパーコンピュータ・ニューラルネットワーク**
 
