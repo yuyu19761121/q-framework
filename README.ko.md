@@ -6,7 +6,9 @@ HAVEFUN Q Series의 한국어 베타 테스트 안내입니다. Q-Framework는 A
 
 ## Windows 14일 무료 베타 테스트 신청
 
-[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application)로 이메일을 보내 신청해 주세요. 초대 코드는 신청 확인 후 개별 이메일로 보내 드리며 GitHub에 공개하지 않습니다. 설치 파일 공개와 초대 코드 인증은 준비 중입니다. [신청 방법 및 출시 상태](docs/windows-beta-application.md#한국어).
+[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application)로 이메일을 보내 신청해 주세요. 초대 코드는 신청 확인 후 개별 이메일로 보내 드리며 GitHub에 공개하지 않습니다. R10 설치 파일을 다운로드할 수 있습니다. 초대 코드 인증 기능은 배포 준비 중입니다. [신청 방법 및 출시 상태](docs/windows-beta-application.md#한국어).
+
+**[Windows R10 EXE 다운로드](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [공식 다운로드 센터](https://studio.havefun.buzz/customer-live/downloads/index.html) · [번체 중국어 PDF 안내서](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
 ## 관련 자료
 

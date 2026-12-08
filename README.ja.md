@@ -4,7 +4,9 @@
 
 ## Windows 版・14 日間無料ベータテストの申し込み
 
-[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) までメールでお申し込みください。招待コードは審査後に個別にメールでお送りします。GitHub では公開しません。インストーラーの公開と招待コードによる認証は準備中です。[申し込み方法と公開状況](docs/windows-beta-application.md#日本語)。
+[luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) までメールでお申し込みください。招待コードは審査後に個別にメールでお送りします。GitHub では公開しません。R10 インストーラーを公開しました。招待コードによる認証機能は準備中です。[申し込み方法と公開状況](docs/windows-beta-application.md#日本語)。
+
+**[Windows R10 EXE をダウンロード](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [公式ダウンロードセンター](https://studio.havefun.buzz/customer-live/downloads/index.html) · [繁体字中国語 PDF ガイド](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
 **単一 RTX 2080 Ti の H3 成功事例 · 4 GPU 生産ライン · 異種スーパーコンピュータ・ニューラルネットワーク**
 

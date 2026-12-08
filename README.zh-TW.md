@@ -4,7 +4,9 @@
 
 ## Windows 14 天免費測試申請
 
-請寄信至 [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) 申請測試資格。邀請碼由專案負責人私下回覆，不在 GitHub 公開。目前安裝檔發布及邀請碼啟用尚待完成。[申請方式與發行狀態](docs/windows-beta-application.md#繁體中文)。
+請寄信至 [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) 申請測試資格。邀請碼由專案負責人私下回覆，不在 GitHub 公開。R10 安裝檔已開放下載；邀請碼啟用功能仍待部署。[申請方式與發行狀態](docs/windows-beta-application.md#繁體中文)。
+
+**[下載 Windows R10 安裝檔](https://studio.havefun.buzz/customer-live/downloads/windows/r10/HAVEFUN-Q-Setup-Windows-x64-RC5-R10.exe)** · [官方下載中心](https://studio.havefun.buzz/customer-live/downloads/index.html) · [繁體中文 PDF 操作指南](docs/downloads/HAVEFUN_Q_Series_Windows_R10_User_Guide_zh-TW.pdf)
 
 **單張 RTX 2080 Ti 的 H3 成功實例 · 四卡高速交付 · 異質超級電腦神經網絡**
 
