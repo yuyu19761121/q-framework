@@ -24,6 +24,8 @@ RTX PRO 6000 Blackwell(96GB GDDR7 ECC) 또는 상위 GPU를 검토할 때 설치
 
 **이중화는 가용성을 보호하고 메모리 관리는 실행 가능한 작업 범위를 확장한다. 서로 보완적이다.**
 
+**동일 호스트의 GPU 두 장 실례(2026-11-28):** HAVEFUN은 한 워크스테이션에서 메모리를 확장한 RTX 2080 Ti(각 22GB) 두 장으로 독립적인 H3 작업을 실행했다. 한쪽은 Q Professional, 다른 쪽은 기존 LowVRAM 기준을 사용했다. 약 61분 동안 실행이 겹쳤으며 각자 468×832, 15초, 360프레임 영상을 완성했다. 두 GPU 모두 생산에 투입됐으며 전용 대기 카드, 단일 44GB VRAM 풀, 장애 전환은 없었다. 해당 구성의 독립 병렬 실행을 입증하지만 모든 Q 모드의 동시 호환성을 보장하지 않는다. 공유 호스트 자원은 작업별 검증이 필요하다.
+
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
 ## 2｜과거 8단계 영상 비교
