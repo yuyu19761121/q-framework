@@ -4,6 +4,10 @@
 
 2026-12-08. All original public historical files are retained. New editions are sanitized outcome-level publications, not the private owner-review PDFs or verbatim translations of every historical edition. The historical companion supplies six-language coverage of the early editions and the scoped Mac/Möbius work. It is not a release declaration for the Mac product.
 
+## 2026-12-12 supplement | Enterprise workstation VRAM and compute governance
+
+The DEV13 C4/C5 edition now includes an explanation for RTX PRO 6000-class and higher-tier workstation buyers: installed VRAM versus per-job accessible memory, standby versus sharding, complementary Q Series across hardware tiers, and a bounded same-host independent dual-GPU completion example. All six language sources include the supplement; PDFs follow the existing publication build. Historical evidence and editions remain unchanged.
+
 ## Latest public editions — six languages
 
 | Language | RC4 / RC5 | DEV13 C4 / C5 (r2) | Historical / Möbius / Mac companion |

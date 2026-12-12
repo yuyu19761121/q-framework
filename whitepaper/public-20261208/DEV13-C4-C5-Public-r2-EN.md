@@ -12,6 +12,28 @@ Public adaptation of the revised 3 December 2026 DEV13 C4/C5 owner review, exten
 
 Q-Framework investigates workload feasibility, resource efficiency and computation continuity without increasing physical GPU memory. QmRNA, QVRAM, QSTATIC, QSTATE, QFREEZE, QRebirth, QAnswer and Temporal Möbius are research capability names. Professional emphasizes native computation and reliable delivery; Turbo X1, X2 and X3 explore measurable speed–quality trade-offs. Software does not increase physical memory, bandwidth or arithmetic capacity.
 
+## 1.1 | Enterprise AI workstation procurement: standby VRAM is not additive (2026-12-12 supplement)
+
+For buyers considering RTX PRO 6000 Blackwell (96 GB GDDR7 ECC) or higher-tier GPUs, distinguish installed VRAM, memory accessible to one workload, and failover capacity. More memory, bandwidth and ECC are valuable; they do not guarantee freedom from out-of-memory (OOM) failures.
+
+| Illustrative configuration | What it actually means |
+| --- | --- |
+| One 96 GB active GPU + one 96 GB dedicated standby | 192 GB installed; a fully resident single-device job remains limited by one card's available capacity. |
+| Four independent 96 GB GPUs | 384 GB installed does not automatically give one job 384 GB. Replicas and standby cards are not model sharding. |
+| Hypothetical 120 GB model weights | Full residency on any one 96 GB card is impossible; moving to an identical standby does not resolve the capacity shortfall. |
+
+Weights smaller than a card's capacity still require room for intermediate tensors, KV cache where applicable, workspaces and other allocations. Time slicing shares execution time rather than pooling VRAM; NVIDIA GPU Operator time-sliced replicas provide neither memory nor fault isolation. Tensor/pipeline parallelism, model sharding, quantization and CPU/SSD offload are distinct established approaches, with communication, bandwidth, latency or quality trade-offs.
+
+**Q Series is designed as a complementary compute-governance layer across hardware tiers, not as a replacement for high-end GPUs.** From entry-level GPUs to professional workstations and enterprise clusters, QVRAM researches lower simultaneous memory residency; QFREEZE, QSTATE and QRebirth address preserving and recovering useful computation. In supported environments the goal is to complement existing scheduling and redundancy, expand feasible workloads, raise productive output and extend hardware's economic life. The forward-looking design aims to improve cost per successful job rather than simply purchase more physical capacity. This does not create additional physical VRAM or guarantee universal compatibility or performance.
+
+The DEV13 GOLD native single-GPU 4K five-frame and controlled-OOM completion results below are bounded evidence, not proof of equivalent benefits on RTX PRO 6000 or every enterprise model. Procurement acceptance should keep model, precision, context or resolution, concurrency and SLA constant, measuring peak memory, completion rate, OOM, recovery time, throughput, latency and total cost per successful job (hardware, energy and software). Test how much dedicated capacity buffering can be reduced. Physical failures still require healthy hardware; freeing all standby cards is not demonstrated.
+
+**Redundancy protects availability; memory governance extends feasible workloads. Hardware progress and compute governance should evolve together.**
+
+**Same-host dual-GPU example (2026-11-28):** HAVEFUN ran two independent H3 jobs on two memory-expanded RTX 2080 Ti GPUs (22 GB each) in one workstation. One used Q Professional and the other an existing LowVRAM baseline. Their execution overlapped for approximately 61 minutes, and each delivered its own 468×832, 15-second, 360-frame video. Both were productive GPUs: neither was a dedicated standby, the two memory pools did not become one 44 GB pool, and no failover was involved. This establishes independent concurrency in that test configuration, not universal dual-Q-mode compatibility. Host resources remain shared and must be evaluated for the workload.
+
+[NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate: big-model inference](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
+
 ## 2｜Historical eight-step video comparison
 
 The historical November 28–29, 2026 study used 480p portrait 15-second, 24fps video workloads. The eight-step native timings below use No Q R3 (with LowVRAM) as the reference. Ratios divide native elapsed times; they are not end-to-end or equal-perceptual-quality speed guarantees.

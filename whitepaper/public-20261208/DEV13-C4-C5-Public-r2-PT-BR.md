@@ -12,6 +12,22 @@ Adaptação pública da segunda revisão interna DEV13 C4/C5 de 3 de dezembro de
 
 Q-Framework investiga a viabilidade de cargas de IA, eficiência de recursos e continuidade computacional sem aumentar a memória física da GPU. QmRNA, QVRAM, QSTATIC, QSTATE, QFREEZE, QRebirth, QAnswer e Temporal Möbius são nomes de capacidades de pesquisa. Professional prioriza computação nativa e entrega confiável; Turbo X1, X2 e X3 exploram compromissos mensuráveis entre velocidade e qualidade. Software não aumenta memória física, largura de banda ou capacidade aritmética.
 
+## 1.1 | Compra de estações de trabalho de IA: VRAM de reserva não se soma automaticamente (suplemento de 2026-12-12)
+
+Ao considerar a RTX PRO 6000 Blackwell (96 GB GDDR7 ECC) ou GPUs superiores, empresas devem distinguir memória instalada, memória acessível a uma tarefa e capacidade de contingência. Capacidade, largura de banda e ECC são valiosos, mas não garantem ausência de OOM (falta de memória).
+
+Uma GPU ativa de 96 GB e outra dedicada à reserva totalizam 192 GB instalados; se o modelo precisa residir integralmente em uma placa, o limite continua sendo a memória disponível dessa placa. Quatro GPUs independentes de 96 GB somam 384 GB, mas não disponibilizam automaticamente 384 GB a uma tarefa. Um modelo hipotético com 120 GB de pesos não cabe integralmente em uma placa de 96 GB; alternar para uma reserva idêntica não resolve a falta de capacidade. Além dos pesos, há tensores intermediários, cache KV quando aplicável e áreas de trabalho. Um pico de alocação pode causar OOM. Time slicing compartilha tempo, não agrega VRAM; as réplicas com time slicing do NVIDIA GPU Operator não isolam memória ou falhas. Paralelismo de tensores ou pipeline, particionamento, quantização e offload para CPU/SSD são técnicas distintas, com custos de comunicação, largura de banda, latência ou qualidade.
+
+**A Q Series não é exclusiva de GPUs de entrada nem substitui GPUs de alto desempenho: sua proposta é complementar a gestão de recursos em diferentes níveis de hardware.** A QVRAM pesquisa a redução da memória residente simultânea; QFREEZE, QSTATE e QRebirth estudam preservação e recuperação do progresso. Em ambientes suportados, a proposta complementa GPUs de entrada, estações profissionais, clusters empresariais e redundância existente para ampliar tarefas viáveis, produtividade, vida útil econômica e eficiência de custo por tarefa concluída. Não significa aumentar VRAM física nem garantir compatibilidade ou desempenho universal.
+
+Os resultados DEV13 GOLD abaixo, de 4K nativo de cinco quadros em uma GPU e conclusão após OOM controlado, são evidência delimitada, não prova para RTX PRO 6000 ou todos os modelos empresariais. A avaliação deve manter modelo, precisão, contexto ou resolução, concorrência e SLA equivalentes e medir memória de pico, conclusão, OOM, recuperação, vazão, latência e custo total por tarefa concluída. Falhas físicas ainda exigem hardware saudável; liberar todas as placas de reserva não é um resultado demonstrado.
+
+**Redundância protege disponibilidade; gestão de memória amplia as tarefas viáveis. São complementares.**
+
+**Exemplo de duas GPUs no mesmo host (2026-11-28):** A HAVEFUN executou duas tarefas H3 independentes em duas RTX 2080 Ti com memória expandida (22 GB cada) na mesma estação. Uma usou Q Professional e a outra a referência LowVRAM existente. As execuções se sobrepuseram por cerca de 61 minutos; cada uma entregou seu vídeo de 468×832, 15 segundos e 360 quadros. Ambas eram GPUs produtivas, sem placa dedicada de reserva, sem pool único de 44 GB e sem failover. Isso demonstra concorrência independente nessa configuração, não compatibilidade simultânea universal de todos os modos Q. Os recursos compartilhados do host devem ser avaliados por carga.
+
+[NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
+
 ## 2｜Comparação histórica de vídeos com oito etapas
 
 O estudo histórico de 28–29 de novembro de 2026 utilizou vídeo vertical 480p, 15 segundos, 24fps. Os tempos nativos de oito etapas abaixo usam No Q R3 (com LowVRAM) como referência. As razões comparam tempos nativos, sem garantir desempenho de ponta a ponta ou qualidade perceptiva equivalente.

@@ -12,6 +12,10 @@ Designed to keep AI computation progressing through GPU memory pressure and inte
 
 [**Engineering evidence**](docs/claim-ledger.md) · [AI-readable evidence (JSON)](evidence/claims-public-rc4.3.json) · [Whitepapers — six languages](whitepaper/README.md) · [Windows beta and downloads](docs/windows-beta-application.md) · [Official site](https://qframework.tw/)
 
+## Enterprise workstations: standby capacity is not pooled VRAM
+
+Two independent 96 GB GPUs provide 192 GB installed, but standby capacity and time slicing do not automatically enlarge a single job's accessible memory. Q Series is designed to complement supported hardware across tiers, improving feasible workloads and the cost per successful computation. A bounded same-host two-GPU experiment completed two independent videos without a dedicated standby. [Read the workstation whitepaper supplement](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-EN.md).
+
 ## Evidence at a glance
 
 | Matched single-card comparison | Without QmRNA guard | With QmRNA guard |
