@@ -24,6 +24,8 @@ Los resultados DEV13 GOLD que siguen, 4K nativo de cinco fotogramas en una GPU y
 
 **La redundancia protege la disponibilidad; la gestión de memoria amplía las tareas viables. Son complementarias.**
 
+**Ejemplo de dos GPU en un mismo host (2026-11-28):** HAVEFUN ejecutó dos tareas H3 independientes en dos RTX 2080 Ti con memoria ampliada (22 GB cada una) en una estación. Una utilizó Q Professional y la otra la referencia LowVRAM existente. Las ejecuciones se solaparon durante unos 61 minutos y cada una entregó su propio vídeo de 468×832, 15 segundos y 360 fotogramas. Ambas GPU eran productivas: no hubo tarjeta dedicada de reserva, memoria unificada de 44 GB ni conmutación por fallo. Esto demuestra concurrencia independiente en esa configuración, no compatibilidad simultánea universal de todos los modos Q. Los recursos compartidos del host requieren evaluación según la carga.
+
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
 ## 2｜Comparación histórica de vídeo de ocho pasos
