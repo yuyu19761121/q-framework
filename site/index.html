@@ -1,12 +1,24 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="index,follow"><meta name="description" content="HAVEFUN Q-Framework Temporal Möbius RC4.3: verified single RTX 2080 Ti native H3 1080p five-second full film, four-GPU production, heterogeneous supercomputer neural network.">
+<meta name="robots" content="index,follow"><meta name="description" content="HAVEFUN Q-Framework × Temporal Möbius：企業 AI 工作站 VRAM 與 OOM、備援顯存非自動合併、同機雙卡獨立任務實證及跨硬體級距運算協作。">
 <title>Q-Framework × Temporal Möbius | RC4.3</title>
 <style>body{margin:0;background:#0a1020;color:#ecf2ff;font:16px/1.8 system-ui,"Noto Sans TC",sans-serif}main{max-width:920px;margin:0 auto;padding:64px 24px}h1{font-size:clamp(31px,5vw,60px);line-height:1.13}h2{margin-top:40px;font-size:24px}p{color:#b5c5d9}a{color:#a3d9ff}section{border-top:1px solid #35415a;margin-top:30px;padding-top:14px}.small{font-size:13px}li{margin:8px 0}</style>
 </head><body><main>
 <h1>Q-Framework × Temporal Möbius</h1><p>Connecting Compute. Extending Possibility.</p>
 <nav aria-label="Language versions"><strong>語言版本：</strong> <a href="https://github.com/yuyu19761121/q-framework/blob/main/README.md" lang="en">English</a> · <a href="https://github.com/yuyu19761121/q-framework/blob/main/README.zh-TW.md" lang="zh-Hant">繁體中文</a> · <a href="https://github.com/yuyu19761121/q-framework/blob/main/README.ja.md" lang="ja">日本語</a> · <a href="https://github.com/yuyu19761121/q-framework/blob/main/README.es.md" lang="es">Español</a> · <a href="https://github.com/yuyu19761121/q-framework/blob/main/README.pt-BR.md" lang="pt-BR">Português (Brasil)</a></nav>
 <p><strong>RC4.3 | 單張 RTX 2080 Ti 成功執行 H3，不只是四卡叢集</strong></p>
+<section id="workstation-vram"><h2>企業 AI 工作站的採購盲點｜備援顯存不會自動相加</h2>
+<p>從 RTX PRO 6000 Blackwell（96GB GDDR7 ECC）到更高階企業 GPU，增加硬體容量有其價值，但<strong>不代表 OOM 從此消失</strong>。模型權重之外，還需要中間張量、快取與工作區。</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0">
+<div style="border:1px solid #35415a;border-radius:12px;padding:16px"><strong>96GB 工作卡＋96GB 備援卡</strong><p>安裝總量 192GB；單卡完整駐留的任務仍受一張卡可用容量限制。切換備援不等於擴大單一模型容量。</p></div>
+<div style="border:1px solid #35415a;border-radius:12px;padding:16px"><strong>四張獨立 96GB GPU</strong><p>合計 384GB 不代表單一任務自動取得 384GB。Time slicing 共享時間，不合併顯存。</p></div>
+<div style="border:1px solid #35415a;border-radius:12px;padding:16px"><strong>120GB 模型權重（假設）</strong><p>若必須完整駐留單卡，96GB 不足；同容量備援也無法解決。模型切分、量化及 offload 是另外的技術。</p></div>
+</div>
+<h3>Q Series：跨硬體級距的互補協作</h3><p>從入門顯卡、專業工作站到企業叢集，Q 系列研究透過受控記憶體使用與運算狀態治理，擴大可執行工作範圍、保存有效進度並提高生產資源的利用價值。QVRAM、QFREEZE、QSTATE 與 QRebirth 可研究與受支援的硬體、既有排程及備援協作。不是低階顯卡專用工具，也不是高階硬體的替代品。</p>
+<h3>同機雙卡實證：兩張卡都是工作卡</h3><p>2026-11-28，HAVEFUN 在同一工作站的兩張記憶體擴充 RTX 2080 Ti（各 22GB）上執行獨立 H3 任務，一項採 Q Professional，另一項採既有 LowVRAM 基準。運算約重疊 61 分鐘，兩項均交付各自的 468×832、15 秒、360 幀影片。沒有專用待命卡、沒有單一 44GB 顯存池、沒有故障切換。這是指定配置的並行實例，並非所有雙 Q 模式均已驗收。</p>
+<p><strong>備援保障可用性；記憶體治理擴大可執行範圍。硬體越進步，越值得讓資源治理共同演進。</strong> 企業應在相同模型、精度、工作負載與 SLA 下，量測完整交付率、峰值顯存、OOM、恢復、吞吐、延遲及每次成功交付總成本。實體故障仍需要健康硬體；不保證任意硬體相容、永久無 OOM 或全部備援卡均可釋放。</p>
+<p><a href="https://github.com/yuyu19761121/q-framework/blob/main/whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ZH-TW.md">完整白皮書增補與實機證據</a> · <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">NVIDIA Time slicing 文件</a> · <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/">RTX PRO 6000 規格</a></p>
+<p class="small">English: <a href="https://github.com/yuyu19761121/q-framework/blob/main/whitepaper/public-20261208/DEV13-C4-C5-Public-r2-EN.md">Enterprise workstation procurement and independent dual-GPU evidence</a>. Updated 2026-12-12.</p></section>
 <section><h2>單卡原生 H3 已完成 1080p 等級、5 秒正式成片</h2>
 <p>HAVEFUN 的 QmRNA 與原生 Runtime 研究，不只是讓多張舊 GPU 協同工作，更已讓<strong>單張擴充 22GB 的 RTX 2080 Ti 成功執行 H3 影片任務</strong>。</p>
 <ul>
