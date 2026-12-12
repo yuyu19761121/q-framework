@@ -12,6 +12,20 @@
 
 Q-Framework는 GPU 물리 메모리를 늘리지 않고 AI 작업의 완료 가능성, 자원 효율성 및 연산 연속성을 높이는 방법을 연구합니다. QmRNA, QVRAM, QSTATIC, QSTATE, QFREEZE, QRebirth, QAnswer 및 Temporal Möbius는 연구 기능의 명칭입니다. Professional은 네이티브 연산과 안정적인 결과물에 중점을 두고 Turbo X1, X2, X3는 측정 가능한 속도와 품질 간 균형을 연구합니다. 소프트웨어는 물리 메모리, 대역폭 또는 연산 능력을 증가시키지 않습니다.
 
+## 1.1｜기업용 AI 워크스테이션 구매의 사각지대: 예비 GPU의 VRAM은 자동 합산되지 않는다 (2026-12-12 보충)
+
+RTX PRO 6000 Blackwell(96GB GDDR7 ECC) 또는 상위 GPU를 검토할 때 설치 총 VRAM, 단일 작업의 가용 메모리, 장애 대비 예비 용량을 구분해야 한다. 대용량, 대역폭, ECC는 가치가 있지만 OOM(메모리 부족) 방지를 보장하지 않는다.
+
+96GB 작업 GPU와 96GB 전용 예비 GPU는 총 192GB이지만, 모델 전체를 한 GPU에 상주시킬 때는 그 GPU의 가용 용량이 한계다. 독립적인 96GB GPU 네 장도 총 384GB를 한 작업에 자동 제공하지 않는다. 가상의 120GB 모델 가중치는 96GB 한 장에 완전히 상주할 수 없으며 같은 예비 GPU로 전환해도 해결되지 않는다. 중간 텐서, 해당되는 경우 KV 캐시, 작업 공간 등도 필요하다. Time slicing은 실행 시간 공유이지 VRAM 통합이 아니다. NVIDIA GPU Operator의 시분할 복제본에는 메모리 또는 장애 격리가 없다. 텐서/파이프라인 병렬화, 모델 분할, 양자화, CPU/SSD 오프로딩은 통신, 대역폭, 지연 또는 품질상의 절충이 있는 별도 기술이다.
+
+**Q Series는 저가 GPU 전용도 고성능 GPU의 대체품도 아니며 여러 하드웨어 등급의 보완적 연산 자원 관리 계층을 지향한다.** QVRAM은 동시 상주 메모리 수요의 감소, QFREEZE·QSTATE·QRebirth는 진행 상태의 저장과 복구를 연구한다. 지원 환경에서 입문용 GPU부터 전문 워크스테이션과 기업 클러스터, 기존 이중화와 협력해 실행 범위, 생산성, 하드웨어 장기 가치와 성공 작업당 비용 효율 개선을 목표로 한다. 물리적 VRAM 증가, 모든 장치 호환성 또는 성능을 보장하지 않는다.
+
+아래 DEV13 GOLD의 단일 GPU 네이티브 4K 5프레임 및 제어된 OOM 후 완료는 제한된 실기기 증거이며 RTX PRO 6000 또는 모든 기업 모델의 동일 효과를 증명하지 않는다. 구매 검증은 같은 모델, 정밀도, 컨텍스트 또는 해상도, 동시 실행량과 SLA에서 피크 메모리, 완료율, OOM, 복구 시간, 처리량, 지연, 성공 작업당 총비용을 비교해야 한다. 물리 장애에는 정상 GPU 또는 노드가 필요하며 모든 예비 카드를 해제할 수 있다고 주장하지 않는다.
+
+**이중화는 가용성을 보호하고 메모리 관리는 실행 가능한 작업 범위를 확장한다. 서로 보완적이다.**
+
+[NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
+
 ## 2｜과거 8단계 영상 비교
 
 2026년 11월 28~29일의 480p 세로형 15초, 24fps 영상 연구입니다. 아래 8단계 네이티브 시간은 LowVRAM을 사용한 No Q R3를 기준으로 합니다. 시간비는 네이티브 실행 시간의 비율이며 전체 처리 시간이나 동일한 지각 품질에서의 속도 향상 보증이 아닙니다.
