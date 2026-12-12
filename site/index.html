@@ -14,9 +14,23 @@
 <div style="border:1px solid #35415a;border-radius:12px;padding:16px"><strong>四張獨立 96GB GPU</strong><p>合計 384GB 不代表單一任務自動取得 384GB。Time slicing 共享時間，不合併顯存。</p></div>
 <div style="border:1px solid #35415a;border-radius:12px;padding:16px"><strong>120GB 模型權重（假設）</strong><p>若必須完整駐留單卡，96GB 不足；同容量備援也無法解決。模型切分、量化及 offload 是另外的技術。</p></div>
 </div>
-<h3>Q Series：跨硬體級距的互補協作</h3><p>從入門顯卡、專業工作站到企業叢集，Q 系列研究透過受控記憶體使用與運算狀態治理，擴大可執行工作範圍、保存有效進度並提高生產資源的利用價值。QVRAM、QFREEZE、QSTATE 與 QRebirth 可研究與受支援的硬體、既有排程及備援協作。不是低階顯卡專用工具，也不是高階硬體的替代品。</p>
-<h3>同機雙卡實證：兩張卡都是工作卡</h3><p>2026-11-28，HAVEFUN 在同一工作站的兩張記憶體擴充 RTX 2080 Ti（各 22GB）上執行獨立 H3 任務，一項採 Q Professional，另一項採既有 LowVRAM 基準。運算約重疊 61 分鐘，兩項均交付各自的 468×832、15 秒、360 幀影片。沒有專用待命卡、沒有單一 44GB 顯存池、沒有故障切換。這是指定配置的並行實例，並非所有雙 Q 模式均已驗收。</p>
-<p><strong>備援保障可用性；記憶體治理擴大可執行範圍。硬體越進步，越值得讓資源治理共同演進。</strong> 企業應在相同模型、精度、工作負載與 SLA 下，量測完整交付率、峰值顯存、OOM、恢復、吞吐、延遲及每次成功交付總成本。實體故障仍需要健康硬體；不保證任意硬體相容、永久無 OOM 或全部備援卡均可釋放。</p>
+<h3>Q 系列：讓每一級硬體都發揮更多</h3>
+<p>Q 系列不是低階顯卡的補救工具，也不是要取代高階顯卡。它是一層協作軟體，從入門顯卡、專業工作站到企業叢集，都能搭配使用。</p>
+<ul><li>QVRAM：控制顯存用量，降低需要同時佔用的記憶體。</li><li>QFREEZE、QSTATE、QRebirth：保存運算進度，中斷後可以接續，不必從頭重算。</li></ul>
+<p>Q 系列可以和受支援的高階硬體，以及現有的排程、備援架構一起運作。目標是讓同一套硬體能跑更多種工作、完成更多任務、使用得更久，並降低每次成功運算的成本。</p>
+<p>Q 系列不會增加實體 VRAM，也不保證支援所有硬體和模型，或在所有情況下都能提升效能。</p>
+<h3>實測：同一台工作站，兩張卡同時工作</h3>
+<p>2026 年 11 月 28 日，我們在同一台工作站上，用兩張擴充到 22 GB 的 RTX 2080 Ti，各自執行一個獨立的 H3 影片任務：</p>
+<ul><li>一張卡使用 Q Professional</li><li>另一張卡使用原本的 LowVRAM 模式，作為對照</li></ul>
+<p>兩個任務重疊執行了約 61 分鐘，各自完成一支 468×832、15 秒、360 幀的影片。</p>
+<p>這次測試的前提：</p>
+<ul><li>兩張卡都在工作，沒有任何一張是待命卡。</li><li>兩張卡的顯存沒有合併成 44 GB 使用。</li><li>這不是故障切換測試。</li></ul>
+<p>這證明在這個配置下，同一台機器的兩張卡可以各自獨立並行，但還不代表兩張卡同時使用 Q 的各種模式都已驗證。同一台機器的 CPU、記憶體等資源仍是共用的，實際效果要依工作內容測試確認。</p>
+<h3>企業導入：用數據驗收</h3>
+<p>下方 DEV13 GOLD 的紀錄，包含單卡原生 4K 五幀測試，以及受控 OOM 後仍完成任務的案例。這些是特定條件下的實機證據，尚未在 RTX PRO 6000 或各種企業模型上驗證。</p>
+<p>企業評估時，建議先固定模型、精度、上下文長度或解析度，以及同時執行的任務數，再比較：</p>
+<ul><li>峰值顯存用量</li><li>任務完整完成率與 OOM 次數</li><li>恢復時間</li><li>吞吐量與延遲</li><li>每個成功任務的總成本（含硬體、電力和軟體）</li></ul>
+<p>也可以驗證：在服務水準（SLA）不變的前提下，是否能減少專門預留的備用容量。不過，真正的硬體故障仍需要由健康的 GPU 或節點接手，我們也不保證預留的備援卡都能完全釋放。</p>
 <p><a href="https://github.com/yuyu19761121/q-framework/blob/main/whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ZH-TW.md">完整白皮書增補與實機證據</a> · <a href="https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html">NVIDIA Time slicing 文件</a> · <a href="https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/">RTX PRO 6000 規格</a></p>
 <p class="small">English: <a href="https://github.com/yuyu19761121/q-framework/blob/main/whitepaper/public-20261208/DEV13-C4-C5-Public-r2-EN.md">Enterprise workstation procurement and independent dual-GPU evidence</a>. Updated 2026-12-12.</p></section>
 <section><h2>單卡原生 H3 已完成 1080p 等級、5 秒正式成片</h2>
