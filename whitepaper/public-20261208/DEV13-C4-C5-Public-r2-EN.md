@@ -30,6 +30,8 @@ The DEV13 GOLD native single-GPU 4K five-frame and controlled-OOM completion res
 
 **Redundancy protects availability; memory governance extends feasible workloads. Hardware progress and compute governance should evolve together.**
 
+**Same-host dual-GPU example (2026-11-28):** HAVEFUN ran two independent H3 jobs on two memory-expanded RTX 2080 Ti GPUs (22 GB each) in one workstation. One used Q Professional and the other an existing LowVRAM baseline. Their execution overlapped for approximately 61 minutes, and each delivered its own 468×832, 15-second, 360-frame video. Both were productive GPUs: neither was a dedicated standby, the two memory pools did not become one 44 GB pool, and no failover was involved. This establishes independent concurrency in that test configuration, not universal dual-Q-mode compatibility. Host resources remain shared and must be evaluated for the workload.
+
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate: big-model inference](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
 ## 2｜Historical eight-step video comparison
