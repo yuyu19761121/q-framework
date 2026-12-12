@@ -30,6 +30,8 @@ Q-Framework 探索如何在不增加 GPU 物理顯存的前提下，提高 AI �
 
 **備援保障可用性；記憶體治理擴大可執行範圍。硬體越進步，越值得讓資源治理共同演進。**
 
+**同機雙卡實例（2026-11-28）：** HAVEFUN 在同一工作站上使用兩張各擴充至 22GB 的 RTX 2080 Ti，各自執行獨立 H3 任務。一個採 Q Professional，另一個採既有 LowVRAM 基準，兩項工作約有 61 分鐘重疊，均完成各自的 468×832、15 秒、360 幀影片。兩張卡皆為工作卡，沒有專用待命卡、沒有把 22GB＋22GB 當成單一 44GB 顯存池，也不是故障切換。這證明該測試配置下同機獨立並行可行，不等於已驗證雙卡同時啟用 Q 的所有商品模式；同機仍共享主機資源，須按工作負載驗收。
+
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate: large-model placement and offload](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
 ## 2｜歷史八步影片比較
