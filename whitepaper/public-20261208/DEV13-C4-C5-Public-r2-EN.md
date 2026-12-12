@@ -24,13 +24,47 @@ For buyers considering RTX PRO 6000 Blackwell (96 GB GDDR7 ECC) or higher-tier G
 
 Weights smaller than a card's capacity still require room for intermediate tensors, KV cache where applicable, workspaces and other allocations. Time slicing shares execution time rather than pooling VRAM; NVIDIA GPU Operator time-sliced replicas provide neither memory nor fault isolation. Tensor/pipeline parallelism, model sharding, quantization and CPU/SSD offload are distinct established approaches, with communication, bandwidth, latency or quality trade-offs.
 
-**Q Series is designed as a complementary compute-governance layer across hardware tiers, not as a replacement for high-end GPUs.** From entry-level GPUs to professional workstations and enterprise clusters, QVRAM researches lower simultaneous memory residency; QFREEZE, QSTATE and QRebirth address preserving and recovering useful computation. In supported environments the goal is to complement existing scheduling and redundancy, expand feasible workloads, raise productive output and extend hardware's economic life. The forward-looking design aims to improve cost per successful job rather than simply purchase more physical capacity. This does not create additional physical VRAM or guarantee universal compatibility or performance.
+### Q Series: Get more from every tier of hardware
 
-The DEV13 GOLD native single-GPU 4K five-frame and controlled-OOM completion results below are bounded evidence, not proof of equivalent benefits on RTX PRO 6000 or every enterprise model. Procurement acceptance should keep model, precision, context or resolution, concurrency and SLA constant, measuring peak memory, completion rate, OOM, recovery time, throughput, latency and total cost per successful job (hardware, energy and software). Test how much dedicated capacity buffering can be reduced. Physical failures still require healthy hardware; freeing all standby cards is not demonstrated.
+Q Series is not a remedy just for entry-level GPUs, nor is it intended to replace high-end GPUs. It is a software collaboration layer that can be used alongside hardware ranging from entry-level GPUs and professional workstations to enterprise clusters.
 
-**Redundancy protects availability; memory governance extends feasible workloads. Hardware progress and compute governance should evolve together.**
+- QVRAM: Controls VRAM usage and reduces the amount of memory that needs to be occupied at the same time.
+- QFREEZE, QSTATE, QRebirth: Preserve computation progress so work can resume after an interruption without starting over.
 
-**Same-host dual-GPU example (2026-11-28):** HAVEFUN ran two independent H3 jobs on two memory-expanded RTX 2080 Ti GPUs (22 GB each) in one workstation. One used Q Professional and the other an existing LowVRAM baseline. Their execution overlapped for approximately 61 minutes, and each delivered its own 468×832, 15-second, 360-frame video. Both were productive GPUs: neither was a dedicated standby, the two memory pools did not become one 44 GB pool, and no failover was involved. This establishes independent concurrency in that test configuration, not universal dual-Q-mode compatibility. Host resources remain shared and must be evaluated for the workload.
+Q Series can work with supported high-end hardware and existing scheduling and redundancy architectures. The goal is to let the same hardware run more types of workloads, complete more tasks, remain useful for longer, and reduce the cost of each successful computation.
+
+Q Series does not increase physical VRAM, guarantee support for every hardware configuration or model, or guarantee improved performance in all situations.
+
+### Real-world test: Two GPUs working concurrently in one workstation
+
+On November 28, 2026, we used two RTX 2080 Ti GPUs, each expanded to 22 GB, in the same workstation to execute two independent H3 video tasks:
+
+- One GPU used Q Professional.
+- The other used the original LowVRAM mode as a baseline.
+
+The two tasks overlapped for approximately 61 minutes, and each completed a 468×832, 15-second, 360-frame video.
+
+The conditions of this test were:
+
+- Both GPUs were working; neither was a standby card.
+- Their VRAM was not combined into a single 44 GB pool.
+- This was not a failover test.
+
+This demonstrates that the two GPUs in the same machine can execute independent tasks concurrently in this configuration. It does not establish that all Q modes have been validated on both GPUs at the same time. The CPU, system memory and other host resources remain shared, so actual results must be tested for the intended workload.
+
+### Enterprise adoption: Validate with data
+
+The DEV13 GOLD records below include a single-GPU native 4K five-frame test and a case in which a task completed after a controlled OOM. These are real hardware results under specific conditions and have not yet been validated on the RTX PRO 6000 or across various enterprise models.
+
+For enterprise evaluation, we recommend holding the model, precision, context length or resolution, and number of concurrent tasks constant, then comparing:
+
+- Peak VRAM usage
+- Full task completion rate and number of OOM events
+- Recovery time
+- Throughput and latency
+- Total cost per successful task (including hardware, electricity and software)
+
+Enterprises can also test whether dedicated spare capacity can be reduced while maintaining the same service level (SLA). Actual hardware failures still require a healthy GPU or node to take over, and we do not guarantee that all reserved standby GPUs can be freed.
 
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate: big-model inference](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
