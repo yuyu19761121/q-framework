@@ -12,6 +12,26 @@
 
 Q-Framework 探索如何在不增加 GPU 物理顯存的前提下，提高 AI 工作的可完成性、資源效率及運算延續性。QmRNA、QVRAM、QSTATIC、QSTATE、QFREEZE、QRebirth、QAnswer 與 Temporal Möbius 是研究能力名稱。Professional 著重原生運算與可靠交付；Turbo X1、X2、X3 探索可測量的速度與品質取捨。軟體不會增加實體記憶體、頻寬或算力。
 
+## 1.1｜企業級 AI 工作站採購的盲點：VRAM 不是備援卡的加法（2026-12-12 增補）
+
+對考慮 RTX PRO 6000 Blackwell（96GB GDDR7 ECC）及更高階 GPU 的採購者，必須區分實體顯存總量、單一工作可用顯存與故障備援容量。更大容量、頻寬與 ECC 有其價值，但企業級硬體不代表不會 OOM（Out of Memory）。
+
+| 採購情境（概念例，非特定客戶配置） | 實際限制 |
+| --- | --- |
+| 一張 96GB 工作卡＋一張 96GB 專用備援卡 | 192GB 是安裝總量；若模型完整駐留於一張卡，單一工作仍受該卡可用容量限制。備援切換不會自動擴大模型容量。 |
+| 四張獨立 96GB 卡 | 合計 384GB，不代表單一工作自動取得 384GB；獨立副本或待命卡不是模型切分。 |
+| 假設模型權重 120GB | 若要求完整單卡駐留，任何一張 96GB 卡都無法容納；改用同容量備援卡仍然不足。 |
+
+即使權重低於 96GB，運算還需中間張量、KV Cache（如適用）、工作區及其他程序的顯存；峰值配置仍可能失敗。Time slicing 分享執行時間，不會自動合併 VRAM；NVIDIA GPU Operator 的時分共享副本本身亦不具記憶體或故障隔離。Tensor/Pipeline Parallelism、模型切分、量化與 CPU/SSD offload 是不同的既有技術，可在受支援情境擴大可執行模型範圍，但有通訊、頻寬、延遲或品質等取捨。
+
+**Q 系列不是低階 GPU 的替代品，而是跨硬體級距的互補協作層。** 從入門顯卡、專業工作站到企業級叢集，QVRAM 研究以受控記憶體使用與運算狀態治理降低同時駐留需求；QFREEZE、QSTATE、QRebirth 研究保存與恢復有效進度。其設計可與受支援的高階硬體及既有調度、備援架構協作，目標是擴大可執行工作範圍、提高有效產出、延長硬體使用價值，並改善每單位成功運算的成本效益。這不是增加實體 VRAM，也不是所有硬體與模型的相容性或效能保證。
+
+下文 DEV13 GOLD 的單卡原生 4K 五幀及受控 OOM 後完成案例提供限定實機證據，尚未證明 RTX PRO 6000 或所有企業模型上具有相同效益。採購驗收應固定模型、精度、上下文或解析度、併發量，比較峰值記憶體、完整交付率、OOM、恢復時間、吞吐量、延遲及每個成功工作的總成本（含硬體、電力及軟體）。同 SLA 下驗證專用容量緩衝是否能減少；真正硬體故障仍需健康 GPU 或節點承接。不宣稱四張備援卡必能全部釋放。
+
+**備援保障可用性；記憶體治理擴大可執行範圍。硬體越進步，越值得讓資源治理共同演進。**
+
+[NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate: large-model placement and offload](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
+
 ## 2｜歷史八步影片比較
 
 2026-11-28 至 29 的歷史 480p、9:16、15 秒、24fps 影音研究，八步原生耗時如下。以 No Q R3（含 LowVRAM）為參考；耗時比是原生時間相除，而不是端到端或相同感知品質的加速保證。
