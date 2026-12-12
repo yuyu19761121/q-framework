@@ -2,6 +2,10 @@
 
 **語言版本：** [English](README.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
+## 企業級 AI 工作站｜VRAM 與備援不是同一件事
+
+兩張獨立 96GB GPU 的實體顯存合計 192GB，但備援或 Time slicing 不會自動合併單一任務的顯存。Q 系列定位為各硬體級距的互補協作層，研究降低同時駐留需求、保存有效進度與提高成功運算的成本效益。已有同機雙卡各自完成影片的限定實例；不是以空置一張備援卡換取成片。[閱讀企業工作站白皮書增補](whitepaper/public-20261208/DEV13-C4-C5-Public-r2-ZH-TW.md)。
+
 ## Windows 14 天免費測試申請
 
 請寄信至 [luciferlai1976@gmail.com](mailto:luciferlai1976@gmail.com?subject=HAVEFUN%20Q%20Series%20Windows%20Beta%20Application) 申請測試資格。邀請碼由專案負責人私下回覆，不在 GitHub 公開。R10 安裝檔已開放下載；邀請碼啟用功能仍待部署。[申請方式與發行狀態](docs/windows-beta-application.md#繁體中文)。
