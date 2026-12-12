@@ -18,13 +18,47 @@ Al considerar RTX PRO 6000 Blackwell (96 GB GDDR7 ECC) o GPU superiores, hay que
 
 Una GPU activa de 96 GB y otra dedicada a reserva suman 192 GB instalados; si el modelo debe residir íntegramente en una tarjeta, el límite sigue siendo la memoria disponible de esa tarjeta. Cuatro GPU independientes de 96 GB suman 384 GB, pero una tarea no recibe automáticamente 384 GB. Un modelo hipotético con 120 GB de pesos no cabe íntegramente en una tarjeta de 96 GB; cambiar a una reserva idéntica tampoco soluciona la falta de capacidad. Además de pesos se necesitan tensores intermedios, caché KV cuando corresponda y espacios de trabajo, por lo que un pico de asignación puede causar OOM. Time slicing comparte tiempo, no agrega VRAM; las réplicas con time slicing de NVIDIA GPU Operator no aíslan memoria ni fallos. Paralelismo de tensores o pipeline, partición, cuantización y offload a CPU/SSD son técnicas distintas, con contrapartidas de comunicación, ancho de banda, latencia o calidad.
 
-**Q Series no es exclusiva de las GPU de entrada ni sustituye a las GPU de alto rendimiento: aspira a ser una capa complementaria de gestión de recursos en diferentes niveles de hardware.** QVRAM investiga la reducción de memoria residente simultánea; QFREEZE, QSTATE y QRebirth estudian la conservación y recuperación del progreso. En entornos compatibles, busca complementar GPU de entrada, estaciones profesionales, clústeres empresariales y redundancia existente, ampliar tareas viables, productividad, valor económico del hardware y eficiencia de coste por tarea completada. No incrementa la VRAM física ni garantiza compatibilidad o rendimiento universal.
+### Q Series: Aproveche más cada nivel de hardware
 
-Los resultados DEV13 GOLD que siguen, 4K nativo de cinco fotogramas en una GPU y finalización tras OOM controlado, son evidencia acotada, no prueba para RTX PRO 6000 o todos los modelos empresariales. La evaluación de compra debe mantener modelo, precisión, contexto o resolución, concurrencia y SLA equivalentes, y medir memoria pico, finalización, OOM, recuperación, rendimiento, latencia y coste total por tarea completada. Los fallos físicos requieren hardware sano; liberar todas las tarjetas de reserva no está demostrado.
+Q Series no es una solución exclusiva para GPU de entrada ni pretende sustituir a las GPU de alto rendimiento. Es una capa de software de colaboración que puede utilizarse junto con GPU de entrada, estaciones de trabajo profesionales y clústeres empresariales.
 
-**La redundancia protege la disponibilidad; la gestión de memoria amplía las tareas viables. Son complementarias.**
+- QVRAM: Controla el uso de VRAM y reduce la cantidad de memoria que debe ocuparse simultáneamente.
+- QFREEZE, QSTATE, QRebirth: Conservan el progreso del cálculo para que el trabajo pueda continuar tras una interrupción sin empezar de cero.
 
-**Ejemplo de dos GPU en un mismo host (2026-11-28):** HAVEFUN ejecutó dos tareas H3 independientes en dos RTX 2080 Ti con memoria ampliada (22 GB cada una) en una estación. Una utilizó Q Professional y la otra la referencia LowVRAM existente. Las ejecuciones se solaparon durante unos 61 minutos y cada una entregó su propio vídeo de 468×832, 15 segundos y 360 fotogramas. Ambas GPU eran productivas: no hubo tarjeta dedicada de reserva, memoria unificada de 44 GB ni conmutación por fallo. Esto demuestra concurrencia independiente en esa configuración, no compatibilidad simultánea universal de todos los modos Q. Los recursos compartidos del host requieren evaluación según la carga.
+Q Series puede funcionar con hardware de alto rendimiento compatible y con las arquitecturas existentes de planificación y redundancia. El objetivo es ejecutar más tipos de trabajo, completar más tareas, prolongar la vida útil del mismo hardware y reducir el coste de cada cálculo exitoso.
+
+Q Series no aumenta la VRAM física ni garantiza compatibilidad con todo hardware y modelo o mejoras de rendimiento en todas las situaciones.
+
+### Prueba real: dos GPU trabajando simultáneamente en una estación
+
+El 28 de noviembre de 2026 utilizamos dos RTX 2080 Ti, cada una ampliada a 22 GB, en la misma estación de trabajo, ejecutando una tarea H3 de vídeo independiente en cada GPU:
+
+- Una GPU utilizó Q Professional.
+- La otra utilizó el modo LowVRAM original como referencia.
+
+Las dos tareas se ejecutaron de forma solapada durante aproximadamente 61 minutos y cada una completó un vídeo de 468×832, 15 segundos y 360 fotogramas.
+
+Condiciones de la prueba:
+
+- Ambas GPU estaban trabajando; ninguna era una tarjeta de reserva.
+- La VRAM de las dos GPU no se combinó en un único conjunto de 44 GB.
+- No fue una prueba de conmutación por fallo.
+
+Esto demuestra que las dos GPU de la misma máquina pueden ejecutar tareas independientes en paralelo en esta configuración. No significa que todos los modos Q hayan sido validados simultáneamente en ambas GPU. La CPU, la memoria del sistema y otros recursos del equipo siguen siendo compartidos, por lo que los resultados deben comprobarse según la carga de trabajo.
+
+### Adopción empresarial: validar con datos
+
+Los registros DEV13 GOLD que figuran abajo incluyen una prueba de 4K nativo de cinco fotogramas en una única GPU y un caso de finalización tras un OOM controlado. Son evidencias en hardware real bajo condiciones específicas, aún no validadas en la RTX PRO 6000 ni en diversos modelos empresariales.
+
+Para la evaluación empresarial recomendamos mantener constantes el modelo, la precisión, la longitud del contexto o la resolución y el número de tareas simultáneas, y comparar:
+
+- Uso máximo de VRAM
+- Tasa de finalización íntegra de tareas y número de eventos OOM
+- Tiempo de recuperación
+- Rendimiento y latencia
+- Coste total por tarea exitosa (incluidos hardware, electricidad y software)
+
+También puede comprobarse si es posible reducir la capacidad de reserva dedicada sin modificar el nivel de servicio (SLA). Los fallos físicos reales siguen requiriendo que una GPU o un nodo sano asuma el trabajo, y no garantizamos que todas las GPU reservadas puedan liberarse.
 
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
