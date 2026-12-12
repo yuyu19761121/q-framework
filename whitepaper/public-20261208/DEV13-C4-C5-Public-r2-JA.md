@@ -24,6 +24,8 @@ RTX PRO 6000 Blackwell（96GB GDDR7 ECC）や上位GPUの調達では、搭載VR
 
 **冗長化は可用性を守り、メモリ管理は実行可能な処理範囲を広げる。両者は補完関係にある。**
 
+**同一ホストの2 GPU実例（2026-11-28）：** HAVEFUNは1台のワークステーションに搭載したメモリ拡張RTX 2080 Ti（各22GB）2枚で、独立したH3ジョブを実行した。一方はQ Professional、他方は既存のLowVRAM基準を使用し、実行時間は約61分重複した。いずれも468×832、15秒、360フレームの個別動画を完成した。両GPUは稼働用であり、専用予備GPUはなく、44GBの単一VRAMプールへの統合や障害切替もない。この構成における独立並行処理の実証であり、全Qモードの同時動作を保証するものではない。ホスト資源の共有については負荷ごとに検証が必要である。
+
 [NVIDIA RTX PRO 6000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) · [NVIDIA GPU time-slicing](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/gpu-sharing.html) · [Hugging Face Accelerate](https://huggingface.co/docs/accelerate/concept_guides/big_model_inference)
 
 ## 2｜過去の8ステップ動画比較
